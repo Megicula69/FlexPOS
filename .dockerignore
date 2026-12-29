@@ -1,0 +1,15 @@
+.git
+.env*
+**/.env*
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.vite
+**/coverage
+**/test-results
+**/playwright-report
+backups
+**/*.dump
+**/*.backup

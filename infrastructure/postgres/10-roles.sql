@@ -1,0 +1,20 @@
+\getenv database POSTGRES_DB
+\getenv migration_role DB_MIGRATION_USER
+\getenv migration_password DB_MIGRATION_PASSWORD
+\getenv app_role DB_APP_USER
+\getenv app_password DB_APP_PASSWORD
+
+BEGIN;
+
+CREATE ROLE :"migration_role" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS
+    PASSWORD :'migration_password';
+CREATE ROLE :"app_role" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS
+    PASSWORD :'app_password';
+
+ALTER DATABASE :"database" OWNER TO :"migration_role";
+REVOKE ALL ON DATABASE :"database" FROM PUBLIC;
+GRANT CONNECT ON DATABASE :"database" TO :"app_role";
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO :"app_role";
+
+COMMIT;
